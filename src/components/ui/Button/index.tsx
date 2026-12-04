@@ -65,7 +65,9 @@ const Button = ({
       return;
     }
 
-    await executeWithDelay(() => onPress(e));
+    await executeWithDelay(async () => {
+      await onPress(e);
+    });
   };
 
   return (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   FieldValues,
   useController,
@@ -76,14 +76,21 @@ const Input = <TFieldValues extends FieldValues>({
   };
 
   const {
-    field,
+    field: { onBlur, onChange, ref: fieldRef, value: fieldValue },
     fieldState: { error },
   } = useController({
     control,
     name,
   });
 
-  const value = field.value == null ? '' : String(field.value);
+  const setInputRef = useCallback(
+    (input: unknown) => {
+      fieldRef(input);
+    },
+    [fieldRef],
+  );
+
+  const value = fieldValue == null ? '' : String(fieldValue);
 
   const maskPattern =
     mask ||
@@ -93,7 +100,7 @@ const Input = <TFieldValues extends FieldValues>({
     (type === 'time' ? (options?.timeFormat ?? 'HH:mm:ss') : undefined);
 
   const handleChangeText = (text: string) => {
-    field.onChange(text);
+    onChange(text);
     onChangeText?.(text);
   };
 
@@ -116,7 +123,7 @@ const Input = <TFieldValues extends FieldValues>({
     style: inputStyle,
     textAlignVertical: 'top',
     value,
-    onBlur: field.onBlur,
+    onBlur,
     ...props,
   };
 
@@ -139,7 +146,7 @@ const Input = <TFieldValues extends FieldValues>({
         >
           {maskPattern || type ? (
             <MaskedTextInput
-              ref={field.ref}
+              ref={setInputRef}
               mask={maskPattern}
               options={options}
               type={type}
@@ -148,7 +155,7 @@ const Input = <TFieldValues extends FieldValues>({
             />
           ) : (
             <TextInput
-              ref={field.ref}
+              ref={setInputRef}
               {...commonProps}
               onChangeText={handleChangeText}
             />

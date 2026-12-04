@@ -36,16 +36,18 @@ const Shimmer = ({ width, height, borderRadius = 2 }: Props) => {
   const translateX = useSharedValue(-screenWidth);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
+    transform: [{ translateX: translateX.get() }],
   }));
 
   useEffect(() => {
-    translateX.value = withRepeat(
-      withTiming(screenWidth, { duration: 2000, easing: Easing.linear }),
-      -1,
-      false,
+    translateX.set(
+      withRepeat(
+        withTiming(screenWidth, { duration: 2000, easing: Easing.linear }),
+        -1,
+        false,
+      ),
     );
-  }, [screenWidth]);
+  }, [screenWidth, translateX]);
 
   return (
     <Animated.View

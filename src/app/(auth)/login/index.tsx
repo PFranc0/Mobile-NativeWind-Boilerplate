@@ -51,7 +51,7 @@ const Login = () => {
         </Text>
       </Animated.View>
 
-      <Button text="Entrar" onPress={handleSubmit(login)} />
+      <Button text="Entrar" onPress={() => handleSubmit(login)()} />
 
       <Pressable
         className="absolute bottom-8 h-4 w-full items-center justify-center"

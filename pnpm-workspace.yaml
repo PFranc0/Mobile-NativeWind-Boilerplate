@@ -12,3 +12,8 @@ verifyDepsBeforeRun: error
 lockfileIncludeTarballUrl: true
 pmOnFail: error
 
+overrides:
+  # Use the patched Minimatch release until Expo Fingerprint updates its dependency.
+  '@expo/fingerprint@0.22.0>minimatch': 11.0.9
+patchedDependencies:
+  react-native-css-interop@0.2.7: patches/react-native-css-interop@0.2.7.patch
